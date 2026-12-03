@@ -6,11 +6,11 @@ Q=[[0]*64,[0]*64]
 for s in range(64):
  r,f=divmod(s,8)
  Q[0][s]=99+(f%7>0)+(0,0,2,4,7,11,16,0)[r]+(8,4,4,8)[f>>1]*(r<1)+(3 if 1<r<6 and 1<f<6 else 0)
- Q[1][s]=184+3*(min(f,7-f)+min(r,7-r))
+ Q[1][s]=150+3*(min(f,7-f)+min(r,7-r))
 S=[chr(97+f)+str(r+1)for r in range(8)for f in range(8)]
 X=Exception
 N=U=B=G=n=LIM=0
-CAP=60000;TOT=30000000
+CAP=60000;TOT=27000000
 TT={}
 def jmp(i,k,f,T,E,c,p,o):
  b=1<<i;x=(b<<9&NA|b<<7&NH|(b>>9&NH|b>>7&NA if k else 0))&T;e=0
@@ -40,6 +40,7 @@ def gen(M,K,T,E,L):
   for i in(j+9,j+7):
    if K>>i&1:o.append((i,j,0,0,None))
  return o
+def mb(a,k,E):return((a<<9&NA|a<<7&NH|k>>9&NH|k>>7&NA)&E).bit_count()
 def lc(A,K,T,E):
  return((A<<9&NA)&T)<<9&NA&E|((A<<7&NH)&T)<<7&NH&E|((K>>9&NH)&T)>>9&NH&E|((K>>7&NA)&T)>>7&NA&E
 def ab(M,K,tM,tK,uM,uK,vM,vK,s,q,d,al,be):
@@ -50,7 +51,7 @@ def ab(M,K,tM,tK,uM,uK,vM,vK,s,q,d,al,be):
  A=M|K;T=tM|tK;E=D&~(A|T);L=lc(A,K,T,E)
  if L<1 and d<1:
   if(A<<9&NA|A<<7&NH|K>>9&NH|K>>7&NA)&E<1:return-999999-d
-  return s+s*(24-(A|T).bit_count())//96
+  return s+s*(24-(A|T).bit_count())//96+3*(mb(A,K,E)-mb(vM|vK,vK,D&~(uM|uK|vM|vK)))+q*(s<0)-q*(s>0)
  o=gen(M,K,T,E,L)
  if not o:return-999999-d
  key=(M,K,tM,tK);t=TT.get(key,0)
