@@ -1,3 +1,5 @@
+# v2
+# bitboards
 import json,os,urllib.request as H
 NA=(1<<64)-1^0x0101010101010101
 NH=(1<<64)-1^0x8080808080808080
@@ -10,7 +12,7 @@ for s in range(64):
 S=[chr(97+f)+str(r+1)for r in range(8)for f in range(8)]
 X=Exception
 N=U=B=G=n=LIM=0
-CAP=60000;TOT=27000000
+CAP=60000;TOT=27_000_000
 TT={}
 def jmp(i,k,f,T,E,c,p,o):
  b=1<<i;x=(b<<9&NA|b<<7&NH|(b>>9&NH|b>>7&NA if k else 0))&T;e=0
