@@ -5,10 +5,10 @@
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/Qzimoo/tiny-checkers-01/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
 A 4 KB checkers engine for make.fun's *The strongest checkers engine
-
 in 4 KB of Python*. `main.py` is the whole engine: Python 3.13,
 standard library only, MIT (see LICENSE). It plays the house ladder
 one game after another and never reads a clock to size a search.
+
 This is **s3a**, a candidate for submission #3, written by hand for
 that submission. Apart from the author comment on line 1 it differs
 from v3 (submission #2) in one literal: the trial node budget goes
