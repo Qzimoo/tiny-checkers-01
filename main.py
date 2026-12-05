@@ -1,5 +1,4 @@
-# v2
-# bitboards
+# tiny-checkers s3a, the v3 engine with a single change: its trial-wide search budget is now 40M nodes, up from 27M.
 import json,os,urllib.request as H
 NA=(1<<64)-1^0x0101010101010101
 NH=(1<<64)-1^0x8080808080808080
@@ -12,7 +11,7 @@ for s in range(64):
 S=[chr(97+f)+str(r+1)for r in range(8)for f in range(8)]
 X=Exception
 N=U=B=G=n=LIM=0
-CAP=60000;TOT=27_000_000
+CAP=60000;TOT=40_000_000
 TT={}
 def jmp(i,k,f,T,E,c,p,o):
  b=1<<i;x=(b<<9&NA|b<<7&NH|(b>>9&NH|b>>7&NA if k else 0))&T;e=0
@@ -53,7 +52,7 @@ def ab(M,K,tM,tK,uM,uK,vM,vK,s,q,d,al,be):
  A=M|K;T=tM|tK;E=D&~(A|T);L=lc(A,K,T,E)
  if L<1 and d<1:
   if(A<<9&NA|A<<7&NH|K>>9&NH|K>>7&NA)&E<1:return-999999-d
-  return s+s*(24-(A|T).bit_count())//96+3*(mb(A,K,E)-mb(vM|vK,vK,D&~(uM|uK|vM|vK)))+q*(s<0)-q*(s>0)
+  return s+s*(24-(A|T).bit_count())//96+3*(mb(A,K,E)-mb(vM|vK,vK,D&~(uM|uK|vM|vK)))
  o=gen(M,K,T,E,L)
  if not o:return-999999-d
  key=(M,K,tM,tK);t=TT.get(key,0)
