@@ -8,13 +8,16 @@ A 4 KB checkers engine for make.fun's *The strongest checkers engine
 in 4 KB of Python*. `main.py` is the whole engine: Python 3.13,
 standard library only, MIT (see LICENSE). It plays the house ladder
 one game after another and never reads a clock to size a search.
+This version moves the king's value from 150 back to 184, the only
+change from s3a; search and evaluation are otherwise unchanged.
 
-This is **s3a**, a candidate for submission #3, written by hand for
+This is **s4a**, a candidate for submission #4, written by hand for
 that submission. Apart from the author comment on line 1 it differs
-from v3 (submission #2) in one literal: the trial node budget goes
-from 27,000,000 to 40,000,000. Evaluation, search and move
-generation are v3's, so this isolates the node budget and tests
-whether a deeper search turns more of v3's drawn games into wins.
+from s3a (submission #3) in one literal: the king value goes from
+150 back to 184. With search, move generation and the
+40,000,000-node trial budget all s3a's, only the king value
+changes, and the test is whether a higher king value, searched
+deeper, wins more of s3a's drawn games.
 
 ## Design
 
@@ -30,7 +33,7 @@ whether a deeper search turns more of v3's drawn games into wins.
   split per game and spread over the game's remaining moves. The
   clock is read only to play the first legal move at once when
   under 45 s are left.
-- **Evaluation**: man 100, king 150-168 by centrality, a man's
+- **Evaluation**: man 100, king 184-202 by centrality, a man's
   advancement, centre and back-row terms, a bonus for the side
   ahead when pieces come off, and 3 x (own minus enemy mobility)
   at quiet leaves.
