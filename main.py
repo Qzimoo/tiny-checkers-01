@@ -1,4 +1,4 @@
-# tiny-checkers s3a, the v3 engine with a single change: its trial-wide search budget is now 40M nodes, up from 27M.
+# s4a: s3a with only the king value changed, from 150 to 184; hand-written in a ZCode session for tiny-checkers-01, candidate for submission #4.
 import json,os,urllib.request as H
 NA=(1<<64)-1^0x0101010101010101
 NH=(1<<64)-1^0x8080808080808080
@@ -7,7 +7,7 @@ Q=[[0]*64,[0]*64]
 for s in range(64):
  r,f=divmod(s,8)
  Q[0][s]=99+(f%7>0)+(0,0,2,4,7,11,16,0)[r]+(8,4,4,8)[f>>1]*(r<1)+(3 if 1<r<6 and 1<f<6 else 0)
- Q[1][s]=150+3*(min(f,7-f)+min(r,7-r))
+ Q[1][s]=184+3*(min(f,7-f)+min(r,7-r))
 S=[chr(97+f)+str(r+1)for r in range(8)for f in range(8)]
 X=Exception
 N=U=B=G=n=LIM=0
