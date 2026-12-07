@@ -8,16 +8,16 @@ A 4 KB checkers engine for make.fun's *The strongest checkers engine
 in 4 KB of Python*. `main.py` is the whole engine: Python 3.13,
 standard library only, MIT (see LICENSE). It plays the house ladder
 one game after another and never reads a clock to size a search.
-This version moves the king's value from 150 back to 184, the only
-change from s3a; search and evaluation are otherwise unchanged.
+This version raises the quiet-leaf mobility weight from 3 to 5,
+the only change from s3a; search and budget are otherwise unchanged.
 
-This is **s4a**, a candidate for submission #4, written by hand for
+This is **s5b**, a candidate for submission #5, written by hand for
 that submission. Apart from the author comment on line 1 it differs
-from s3a (submission #3) in one literal: the king value goes from
-150 back to 184. With search, move generation and the
-40,000,000-node trial budget all s3a's, only the king value
-changes, and the test is whether a higher king value, searched
-deeper, wins more of s3a's drawn games.
+from s3a (submission #3) in one number: the mobility term at quiet
+leaves is weighted 5 instead of 3. Search, move generation and the
+40,000,000-node trial budget are s3a's, so this isolates the
+mobility weight and tests whether valuing room to move more highly
+turns more of s3a's drawn games into wins.
 
 ## Design
 
@@ -33,9 +33,9 @@ deeper, wins more of s3a's drawn games.
   split per game and spread over the game's remaining moves. The
   clock is read only to play the first legal move at once when
   under 45 s are left.
-- **Evaluation**: man 100, king 184-202 by centrality, a man's
+- **Evaluation**: man 100, king 150-168 by centrality, a man's
   advancement, centre and back-row terms, a bonus for the side
-  ahead when pieces come off, and 3 x (own minus enemy mobility)
+  ahead when pieces come off, and 5 x (own minus enemy mobility)
   at quiet leaves.
 - **Safety net**: any exception, or a move the env does not list,
   falls back to `legal_moves[0]`.
@@ -53,3 +53,4 @@ deeper, wins more of s3a's drawn games.
 In the unpacked dev kit, run:
 
     makefun grade-local --kit . --bot <your repository> --driver docker
+s5b's A/B scores over two rounds: 1236 and 1126, average 1181.
